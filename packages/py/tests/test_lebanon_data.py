@@ -1,0 +1,115 @@
+import math
+import unittest
+
+from lebanon_data import (
+    districts, districts_of, format_lbp, get_district, get_governorate, governorates,
+    is_valid_phone, normalize, parse_lbp, parse_phone, search,
+)
+
+
+class Structure(unittest.TestCase):
+    def test_counts_and_lookup(self):
+        self.assertEqual(len(governorates), 8)
+        self.assertEqual(len(districts), 26)
+        self.assertEqual(get_governorate("LB-BI")["name_en"], "Beqaa")
+        self.assertEqual(get_governorate("beqaa")["iso"], "LB-BI")
+        self.assertEqual(get_district("sidon")["governorate"], "south-lebanon")
+        self.assertIsNone(get_district("nope"))
+        self.assertEqual(sorted(d["id"] for d in districts_of("LB-NA")), ["bint-jbeil", "hasbaya", "marjayoun", "nabatieh"])
+        self.assertEqual(len(districts_of("beirut")), 1)
+
+    def test_every_district_has_governorate(self):
+        for d in districts:
+            self.assertIsNotNone(get_governorate(d["governorate"]), d["id"])
+
+
+class Search(unittest.TestCase):
+    def test_normalize(self):
+        self.assertEqual(normalize("Zahlé"), "zahle")
+        self.assertEqual(normalize("زحلة"), normalize("زحله"))
+        self.assertEqual(normalize("أعالي"), normalize("اعالي"))
+        self.assertEqual(normalize("  Bint-Jbeil  "), "bint jbeil")
+
+    def test_search(self):
+        self.assertEqual(search("Sidon")[0]["item"]["id"], "sidon")
+        self.assertEqual(search("Saida")[0]["item"]["id"], "sidon")
+        self.assertEqual(search("صيدا")[0]["item"]["id"], "sidon")
+        self.assertEqual(search("زحله")[0]["item"]["id"], "zahle")
+        self.assertEqual(search("byblos")[0]["item"]["id"], "jbeil")
+        self.assertEqual(search("  "), [])
+        self.assertEqual(len(search("Beirut", types=["governorate"])), 1)
+        self.assertLessEqual(len(search("a", limit=3)), 3)
+
+
+class Phone(unittest.TestCase):
+    def test_mobile_7(self):
+        self.assertEqual(
+            parse_phone("03 123 456"),
+            {"valid": True, "type": "mobile", "e164": "+9613123456", "international": "+961 3 123 456", "national": "03 123 456"},
+        )
+
+    def test_mobile_8(self):
+        for p in ["70", "71", "76", "78", "79", "81"]:
+            r = parse_phone(f"+961 {p} 123 456")
+            self.assertTrue(r["valid"], p)
+            self.assertEqual(r["type"], "mobile")
+            self.assertEqual(r["e164"], f"+961{p}123456")
+            self.assertEqual(r["international"], f"+961 {p} 123 456")
+
+    def test_landlines(self):
+        r = parse_phone("01 234 567")
+        self.assertEqual((r["valid"], r["type"], r["e164"]), (True, "landline", "+9611234567"))
+        for n in ["04 123 456", "05 123 456", "06 123 456", "07 123 456", "08 123 456", "09 123 456"]:
+            self.assertEqual(parse_phone(n)["type"], "landline", n)
+
+    def test_input_styles(self):
+        for s in ["+961 70 123 456", "00961 70 123 456", "961-70-123-456", "070 123 456", "70123456", "(70) 123-456", 70123456]:
+            self.assertEqual(parse_phone(s)["e164"], "+96170123456", str(s))
+
+    def test_arabic_digits(self):
+        self.assertEqual(parse_phone("٠٣ ١٢٣ ٤٥٦")["e164"], "+9613123456")
+
+    def test_rejects(self):
+        self.assertEqual(parse_phone(""), {"valid": False, "reason": "empty"})
+        self.assertEqual(parse_phone("abc")["reason"], "invalid-characters")
+        self.assertFalse(parse_phone("+33 1 23 45 67 89")["valid"])
+        self.assertEqual(parse_phone("+962 7 9012 3456")["reason"], "wrong-country-code")
+        self.assertEqual(parse_phone("3 12")["reason"], "wrong-length")
+        self.assertEqual(parse_phone("72 123 456")["reason"], "unknown-prefix")
+        self.assertEqual(parse_phone(None)["reason"], "not-a-string")
+        self.assertTrue(is_valid_phone("03 123 456"))
+        self.assertFalse(is_valid_phone("12345"))
+
+
+class Lbp(unittest.TestCase):
+    def test_format(self):
+        self.assertEqual(format_lbp(1500000), "1,500,000 LBP")
+        self.assertEqual(format_lbp(0), "0 LBP")
+        self.assertEqual(format_lbp(999), "999 LBP")
+        self.assertEqual(format_lbp(1000), "1,000 LBP")
+        self.assertEqual(format_lbp(1234.6), "1,235 LBP")
+        self.assertEqual(format_lbp(-89500), "-89,500 LBP")
+        self.assertEqual(format_lbp(-0.2), "0 LBP")
+        self.assertEqual(format_lbp(89500, symbol="LL", position="before"), "LL 89,500")
+        self.assertEqual(format_lbp(89500, symbol="none"), "89,500")
+        self.assertEqual(format_lbp(1500000, symbol="ل.ل.", digits="arab"), "١٬٥٠٠٬٠٠٠ ل.ل.")
+
+    def test_errors(self):
+        with self.assertRaises(TypeError):
+            format_lbp(float("nan"))
+        with self.assertRaises(TypeError):
+            format_lbp("5")
+        with self.assertRaises(ValueError):
+            format_lbp(1, symbol="USD")
+
+    def test_parse(self):
+        self.assertEqual(parse_lbp("1,500,000 LBP"), 1500000)
+        self.assertEqual(parse_lbp("LL 89,500"), 89500)
+        self.assertEqual(parse_lbp("١٬٥٠٠٬٠٠٠ ل.ل."), 1500000)
+        self.assertEqual(parse_lbp("-89,500 LBP"), -89500)
+        self.assertTrue(math.isnan(parse_lbp("abc")))
+        self.assertTrue(math.isnan(parse_lbp("")))
+
+
+if __name__ == "__main__":
+    unittest.main()

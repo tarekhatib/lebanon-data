@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lebanon locality",
+  "description": "A city, town, village or neighbourhood. One file per district in data/localities/<district-id>.json holds an array of these.",
+  "type": "object",
+  "required": ["id", "name_en", "name_ar", "district", "type", "source", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Unique kebab-case id, prefixed with the district id, e.g. zahle-ksara" },
+    "name_en": { "type": "string", "minLength": 1 },
+    "name_ar": { "type": "string", "pattern": "[\\u0600-\\u06FF]", "description": "Must contain Arabic script" },
+    "alt_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "district": { "type": "string", "description": "Must match an id in data/districts.json" },
+    "type": { "enum": ["city", "town", "village", "neighbourhood"] },
+    "lat": { "type": "number", "minimum": 33.0, "maximum": 34.8 },
+    "lon": { "type": "number", "minimum": 35.0, "maximum": 36.7 },
+    "source": { "type": "string", "minLength": 3, "description": "Where the name and Arabic spelling come from (URL or document). Required." },
+    "status": { "enum": ["needs-review", "verified"] }
+  }
+}

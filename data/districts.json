@@ -1,0 +1,292 @@
+[
+  {
+    "id": "beirut",
+    "governorate": "beirut",
+    "name_en": "Beirut",
+    "name_ar": "بيروت",
+    "alt_names": [],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "aley",
+    "governorate": "mount-lebanon",
+    "name_en": "Aley",
+    "name_ar": "عاليه",
+    "alt_names": [
+      "Aaley"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "baabda",
+    "governorate": "mount-lebanon",
+    "name_en": "Baabda",
+    "name_ar": "بعبدا",
+    "alt_names": [
+      "Baabdat"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "chouf",
+    "governorate": "mount-lebanon",
+    "name_en": "Chouf",
+    "name_ar": "الشوف",
+    "alt_names": [
+      "Shouf"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "jbeil",
+    "governorate": "mount-lebanon",
+    "name_en": "Jbeil",
+    "name_ar": "جبيل",
+    "alt_names": [
+      "Byblos",
+      "Jubayl"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "keserwan",
+    "governorate": "mount-lebanon",
+    "name_en": "Keserwan",
+    "name_ar": "كسروان",
+    "alt_names": [
+      "Kesrouan",
+      "Kisrawan"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "matn",
+    "governorate": "mount-lebanon",
+    "name_en": "Matn",
+    "name_ar": "المتن",
+    "alt_names": [
+      "Metn",
+      "El Meten"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "batroun",
+    "governorate": "north-lebanon",
+    "name_en": "Batroun",
+    "name_ar": "البترون",
+    "alt_names": [
+      "Batrun"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "bsharri",
+    "governorate": "north-lebanon",
+    "name_en": "Bsharri",
+    "name_ar": "بشري",
+    "alt_names": [
+      "Bcharre",
+      "Bsharre"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "koura",
+    "governorate": "north-lebanon",
+    "name_en": "Koura",
+    "name_ar": "الكورة",
+    "alt_names": [
+      "Kourah"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "miniyeh-danniyeh",
+    "governorate": "north-lebanon",
+    "name_en": "Miniyeh-Danniyeh",
+    "name_ar": "المنية الضنية",
+    "alt_names": [
+      "Minieh-Danniyeh",
+      "Minyeh-Danniyeh"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "tripoli",
+    "governorate": "north-lebanon",
+    "name_en": "Tripoli",
+    "name_ar": "طرابلس",
+    "alt_names": [
+      "Trablus"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "zgharta",
+    "governorate": "north-lebanon",
+    "name_en": "Zgharta",
+    "name_ar": "زغرتا",
+    "alt_names": [
+      "Zghorta"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "akkar",
+    "governorate": "akkar",
+    "name_en": "Akkar",
+    "name_ar": "عكار",
+    "alt_names": [
+      "Aakkar"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "baalbek",
+    "governorate": "baalbek-hermel",
+    "name_en": "Baalbek",
+    "name_ar": "بعلبك",
+    "alt_names": [
+      "Baalbeck"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "hermel",
+    "governorate": "baalbek-hermel",
+    "name_en": "Hermel",
+    "name_ar": "الهرمل",
+    "alt_names": [],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "zahle",
+    "governorate": "beqaa",
+    "name_en": "Zahle",
+    "name_ar": "زحلة",
+    "alt_names": [
+      "Zahlé",
+      "Zahleh"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "west-bekaa",
+    "governorate": "beqaa",
+    "name_en": "West Bekaa",
+    "name_ar": "البقاع الغربي",
+    "alt_names": [
+      "West Beqaa",
+      "Western Bekaa"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "rashaya",
+    "governorate": "beqaa",
+    "name_en": "Rashaya",
+    "name_ar": "راشيا",
+    "alt_names": [
+      "Rachaya"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "jezzine",
+    "governorate": "south-lebanon",
+    "name_en": "Jezzine",
+    "name_ar": "جزين",
+    "alt_names": [
+      "Jezzin"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "sidon",
+    "governorate": "south-lebanon",
+    "name_en": "Sidon",
+    "name_ar": "صيدا",
+    "alt_names": [
+      "Saida"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "tyre",
+    "governorate": "south-lebanon",
+    "name_en": "Tyre",
+    "name_ar": "صور",
+    "alt_names": [
+      "Sour"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "bint-jbeil",
+    "governorate": "nabatieh",
+    "name_en": "Bint Jbeil",
+    "name_ar": "بنت جبيل",
+    "alt_names": [
+      "Bint Jbail"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "hasbaya",
+    "governorate": "nabatieh",
+    "name_en": "Hasbaya",
+    "name_ar": "حاصبيا",
+    "alt_names": [
+      "Hasbaiya"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "marjayoun",
+    "governorate": "nabatieh",
+    "name_en": "Marjayoun",
+    "name_ar": "مرجعيون",
+    "alt_names": [
+      "Marjeyoun",
+      "Marjaayoun"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  },
+  {
+    "id": "nabatieh",
+    "governorate": "nabatieh",
+    "name_en": "Nabatieh",
+    "name_ar": "النبطية",
+    "alt_names": [
+      "Nabatiyeh"
+    ],
+    "source": "ISO 3166-2:LB and the official administrative divisions of Lebanon (initial seed, to be cross-checked against UN OCHA COD-AB)",
+    "status": "needs-review"
+  }
+]

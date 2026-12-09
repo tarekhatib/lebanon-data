@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lebanon district (qada)",
+  "type": "object",
+  "required": ["id", "governorate", "name_en", "name_ar", "source", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "governorate": { "type": "string", "description": "Must match an id in data/governorates.json" },
+    "name_en": { "type": "string", "minLength": 1 },
+    "name_ar": { "type": "string", "pattern": "[\\u0600-\\u06FF]" },
+    "alt_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "source": { "type": "string", "minLength": 3 },
+    "status": { "enum": ["needs-review", "verified"] }
+  }
+}

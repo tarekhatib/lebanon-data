@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lebanon-data"
+version = "0.1.0"
+description = "Open Lebanon administrative data (governorates, districts, localities in English and Arabic) with phone validation and LBP formatting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Tarek Al Khatib and lebanon-data contributors" }]
+keywords = ["lebanon", "lebanese", "arabic", "governorates", "districts", "phone", "lbp", "geo", "data"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Arabic",
+  "Natural Language :: English",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tarekhatib/lebanon-data"
+Issues = "https://github.com/tarekhatib/lebanon-data/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lebanon_data = ["data.json", "py.typed"]

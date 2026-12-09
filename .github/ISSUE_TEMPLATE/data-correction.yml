@@ -1,0 +1,25 @@
+name: Data correction
+description: A name, spelling, id or relationship in the data is wrong
+title: "Correction: <record id>"
+labels: ["data"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record id
+      description: e.g. sidon, or zahle-ksara
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link or description of where the correct value comes from.
+    validations:
+      required: true

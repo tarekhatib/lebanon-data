@@ -1,0 +1,53 @@
+name: Add localities
+description: Claim a district and add its towns and villages
+title: "Add localities: <district>"
+labels: ["data", "good first issue"]
+body:
+  - type: dropdown
+    id: district
+    attributes:
+      label: District
+      description: The file is data/localities/<district>.json
+      options:
+        - beirut
+        - aley
+        - baabda
+        - chouf
+        - jbeil
+        - keserwan
+        - matn
+        - batroun
+        - bsharri
+        - koura
+        - miniyeh-danniyeh
+        - tripoli
+        - zgharta
+        - akkar
+        - baalbek
+        - hermel
+        - zahle
+        - west-bekaa
+        - rashaya
+        - jezzine
+        - sidon
+        - tyre
+        - bint-jbeil
+        - hasbaya
+        - marjayoun
+        - nabatieh
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source you plan to use
+      description: Link or description. Do not use proprietary map or directory products.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Agreement
+      options:
+        - label: I will only add data I am allowed to license under MIT.
+          required: true
