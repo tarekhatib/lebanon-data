@@ -68,7 +68,7 @@ No install step is needed.
 
 ```bash
 node scripts/validate.mjs     # check all data files
-node scripts/build.mjs        # regenerate the bundled data for both packages
+node scripts/build.mjs        # regenerate the bundled data for both packages (CI does this for you on main)
 (cd packages/js && npm test)
 (cd packages/py && PYTHONPATH=src python3 -m unittest discover -s tests)
 ```

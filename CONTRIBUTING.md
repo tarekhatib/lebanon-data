@@ -31,14 +31,13 @@ We aim to review pull requests within 2 days. First-time contributors get a frie
    - `type` is one of `city`, `town`, `village`, `neighbourhood`.
    - `lat` and `lon` are optional, but give both or neither. Only add them if your source has them.
    - `source` is **required**. New records start as `needs-review`.
-4. **Check your work.** No install needed:
+4. **Check your work (optional if you edit in the browser).** If you have Node installed, no other setup is needed:
 
    ```bash
    node scripts/validate.mjs
-   node scripts/build.mjs
    ```
 
-   `validate` tells you exactly what is wrong. `build` regenerates the bundled data in `packages/`. Commit those generated files too, CI checks that they match.
+   It tells you exactly what is wrong. If you edit the file on GitHub's website instead, skip this: CI runs the same check on your pull request and shows any problem. You never need to rebuild anything, a bot regenerates the packaged data after your PR is merged.
 5. **Open a pull request.** Fill in the checklist. One district per pull request keeps reviews quick.
 
 ## Verify existing data

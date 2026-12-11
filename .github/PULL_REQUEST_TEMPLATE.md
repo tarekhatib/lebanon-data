@@ -8,8 +8,7 @@
 
 ## Checklist
 
-- [ ] `node scripts/validate.mjs` passes
-- [ ] `node scripts/build.mjs` was run and the generated files are committed
+- [ ] `node scripts/validate.mjs` passes, or CI is green after I push
 - [ ] Every new or changed record has a `source`
 - [ ] I am allowed to license this data under MIT (I did not copy from a proprietary or restrictive source)
 - [ ] For code changes: tests added or updated, and both packages still agree

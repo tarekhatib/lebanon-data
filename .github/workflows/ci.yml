@@ -6,7 +6,7 @@ on:
 
 jobs:
   data:
-    name: Data validates and generated files are current
+    name: Data validates and builds
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +15,6 @@ jobs:
           node-version: 22
       - run: node scripts/validate.mjs
       - run: node scripts/build.mjs
-      - name: Generated files must be committed
-        run: git diff --exit-code
 
   js:
     name: JavaScript (Node ${{ matrix.node }})
@@ -30,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Build bundled data from data/ (so tests see this PR's data)
+        run: node scripts/build.mjs
       - run: npm test
         working-directory: packages/js
 
@@ -42,10 +42,40 @@ jobs:
         python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Build bundled data from data/ (so tests see this PR's data)
+        run: node scripts/build.mjs
       - run: python -m unittest discover -s tests
         working-directory: packages/py
         env:
           PYTHONPATH: src
+
+  # Contributors editing data/ in the browser cannot run the build, so the bot
+  # regenerates the bundled package data after a merge to main.
+  sync-generated:
+    name: Regenerate bundled data on main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [data, js, python]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - name: Commit regenerated files if they changed
+        run: |
+          if [ -n "$(git status --porcelain packages)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add packages
+            git commit -m "Regenerate bundled data"
+            git push
+          fi
