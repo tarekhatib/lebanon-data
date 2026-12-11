@@ -388,5 +388,33 @@
       "status": "needs-review"
     }
   ],
-  "localities": []
+  "localities": [
+    {
+      "id": "aley-aley",
+      "name_en": "Aley",
+      "name_ar": "عاليه",
+      "district": "aley",
+      "type": "city",
+      "source": "https://en.wikipedia.org/wiki/Aley",
+      "status": "needs-review"
+    },
+    {
+      "id": "aley-bhamdoun",
+      "name_en": "Bhamdoun",
+      "name_ar": "بحمدون",
+      "district": "aley",
+      "type": "town",
+      "source": "https://en.wikipedia.org/wiki/Bhamdoun",
+      "status": "needs-review"
+    },
+    {
+      "id": "aley-souk-el-gharb",
+      "name_en": "Souk El Gharb",
+      "name_ar": "سوق الغرب",
+      "district": "aley",
+      "type": "town",
+      "source": "https://en.wikipedia.org/wiki/Souk_El_Gharb",
+      "status": "needs-review"
+    }
+  ]
 }
