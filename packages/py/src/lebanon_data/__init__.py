@@ -9,7 +9,7 @@ from ._normalize import normalize
 from .lbp import format_lbp, parse_lbp
 from .phone import is_valid_phone, parse_phone
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = [
     "governorates", "districts", "localities", "get_governorate", "get_district",
     "districts_of", "localities_of", "search", "normalize",
@@ -60,7 +60,9 @@ def search(query: str, types: Sequence[str] = ("governorate", "district", "local
     for kind in types:
         for item in _TYPE_LISTS.get(kind, []):
             best = 0
-            for name in [item["name_en"], item["name_ar"], *item.get("alt_names", [])]:
+            for name in [item["name_en"], item.get("name_ar"), item.get("name_fr"), *item.get("alt_names", [])]:
+                if not name:
+                    continue
                 n = normalize(name)
                 if n == q:
                     best = max(best, 3)

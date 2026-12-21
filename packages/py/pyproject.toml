@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lebanon-data"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open Lebanon administrative data (governorates, districts, localities in English and Arabic) with phone validation and LBP formatting."
 readme = "README.md"
 requires-python = ">=3.9"

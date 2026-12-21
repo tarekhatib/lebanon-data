@@ -11,7 +11,7 @@ const districts = read('data/districts.json');
 const localities = readdirSync(join(root, 'data/localities'))
   .filter((f) => f.endsWith('.json'))
   .sort()
-  .flatMap((f) => read(`data/localities/${f}`))
+  .map((f) => read(`data/localities/${f}`))
   .sort((a, b) => a.id.localeCompare(b.id));
 
 const data = { governorates, districts, localities };

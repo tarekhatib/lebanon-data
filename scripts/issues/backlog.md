@@ -1,0 +1,147 @@
+# Issue backlog (preview)
+
+138 issues: 56 in wave 1, 82 held for wave 2.
+
+## Wave 1
+
+- Add districts for 8 towns in Baalbek-Hermel (batch 1 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 1 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 1 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 1 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 1 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 1 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Baalbek-Hermel (batch 2 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 2 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 2 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 2 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 2 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 2 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Baalbek-Hermel (batch 3 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 3 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 3 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 3 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 3 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 3 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Baalbek-Hermel (batch 4 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 4 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 4 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 4 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 4 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 4 of 22)  `good first issue, data, districts`
+- Add Arabic names for 6 towns (batch 1 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 2 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 3 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 4 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 5 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 6 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 2 towns (batch 7 of 7)  `good first issue, data, arabic`
+- Find the governorate for 7 towns that have none (batch 1 of 2)  `data, help wanted`
+- Find the governorate for 7 towns that have none (batch 2 of 2)  `data, help wanted`
+- Check 2 towns that may be in the wrong governorate  `data, help wanted`
+- Add coordinates for 2 towns  `good first issue, data`
+- Tell apart towns that share a name (batch 1 of 2)  `data, help wanted`
+- Tell apart towns that share a name (batch 2 of 2)  `data, help wanted`
+- Set the district for 10 towns whose name includes a place (batch 1 of 3)  `good first issue, data, districts`
+- Set the district for 10 towns whose name includes a place (batch 2 of 3)  `good first issue, data, districts`
+- Set the district for 5 towns whose name includes a place (batch 3 of 3)  `good first issue, data, districts`
+- Add the missing town: Byblos (Jbeil)  `good first issue, data`
+- Add the missing town: Baalbek  `good first issue, data`
+- Add the missing town: Deir el Qamar  `good first issue, data`
+- Add the missing town: Marjeyoun  `good first issue, data`
+- Add the missing town: Arsal  `good first issue, data`
+- Add the missing town: Qaa  `good first issue, data`
+- Add the missing town: Machghara  `good first issue, data`
+- Add the missing town: Rmeish  `good first issue, data`
+- Add the missing town: Qoubaiyat  `good first issue, data`
+- Add the missing town: Jiyeh  `good first issue, data`
+- Baabda district lists "Baabdat" as another name  `good first issue, data`
+- Add the Keserwan-Jbeil governorate  `data, help wanted`
+- Add getLocality(id) and localityByWikidata(id) in both packages  `help wanted, enhancement`
+- Add findLocalitiesNear(lat, lon, km) in both packages  `help wanted, enhancement`
+- Write an Arabic README  `documentation, arabic, help wanted`
+- Export the data as CSV and GeoJSON  `help wanted, enhancement`
+
+## Wave 2
+
+- Add districts for 8 towns in Baalbek-Hermel (batch 5 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 5 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 5 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 5 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 5 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 5 of 22)  `good first issue, data, districts`
+- Add districts for 7 towns in Baalbek-Hermel (batch 6 of 6)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 6 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 6 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 6 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 6 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 6 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Beqaa (batch 7 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 7 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 7 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 7 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 7 of 22)  `good first issue, data, districts`
+- Add districts for 5 towns in Beqaa (batch 8 of 8)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 8 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 8 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 8 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 8 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 9 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 9 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 9 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 9 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 10 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 10 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 10 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 10 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 11 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 11 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 11 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 11 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 12 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 12 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 12 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 12 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 13 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 13 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 13 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 13 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 14 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Nabatieh (batch 14 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 14 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 14 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 15 of 36)  `good first issue, data, districts`
+- Add districts for 2 towns in Nabatieh (batch 15 of 15)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 15 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 15 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 16 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 16 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 16 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 17 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 17 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 17 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 18 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in North Lebanon (batch 18 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 18 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 19 of 36)  `good first issue, data, districts`
+- Add districts for 7 towns in North Lebanon (batch 19 of 19)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 19 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 20 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 20 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 21 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in South Lebanon (batch 21 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 22 of 36)  `good first issue, data, districts`
+- Add districts for 2 towns in South Lebanon (batch 22 of 22)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 23 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 24 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 25 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 26 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 27 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 28 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 29 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 30 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 31 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 32 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 33 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 34 of 36)  `good first issue, data, districts`
+- Add districts for 8 towns in Mount Lebanon (batch 35 of 36)  `good first issue, data, districts`
+- Add districts for 4 towns in Mount Lebanon (batch 36 of 36)  `good first issue, data, districts`

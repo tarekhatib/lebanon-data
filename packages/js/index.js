@@ -49,7 +49,8 @@ export function search(query, options = {}) {
   for (const type of types) {
     for (const item of TYPE_LISTS[type] ?? []) {
       let best = 0;
-      for (const name of [item.name_en, item.name_ar, ...(item.alt_names ?? [])]) {
+      for (const name of [item.name_en, item.name_ar, item.name_fr, ...(item.alt_names ?? [])]) {
+        if (!name) continue;
         const n = normalize(name);
         if (n === q) best = Math.max(best, 3);
         else if (n.startsWith(q)) best = Math.max(best, 2);

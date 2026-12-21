@@ -1,0 +1,14 @@
+{
+  "id": "q3820",
+  "name_en": "Beirut",
+  "name_ar": "بيروت",
+  "name_fr": "Beyrouth",
+  "governorate": "beirut",
+  "district": "beirut",
+  "type": "city",
+  "lat": 33.886944,
+  "lon": 35.513056,
+  "wikidata": "Q3820",
+  "source": "https://www.wikidata.org/wiki/Q3820",
+  "status": "needs-review"
+}
