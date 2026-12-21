@@ -12,6 +12,7 @@ to run twice.
 
 import argparse
 import json
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -84,9 +85,21 @@ def main():
         if args.dry_run:
             print(f"would open: {issue['title']}")
             continue
-        made = gh("-X", "POST", f"repos/{args.repo}/issues", "--input", "-",
-                  data={"title": issue["title"], "body": issue["body"], "labels": issue["labels"]})
+        for attempt in range(3):
+            try:
+                made = gh("-X", "POST", f"repos/{args.repo}/issues", "--input", "-",
+                          data={"title": issue["title"], "body": issue["body"], "labels": issue["labels"]})
+                break
+            except RuntimeError:
+                # GitHub limits how fast issues can be created; check it didn't land, then wait and retry.
+                time.sleep(60)
+                if issue["title"] in existing_titles(args.repo):
+                    made = {"number": "?"}
+                    break
+        else:
+            raise RuntimeError(f"could not open: {issue['title']}")
         print(f"#{made['number']}: {issue['title']}")
+        time.sleep(5)
     print(f"{len(todo)} issue(s) {'to open' if args.dry_run else 'opened'}.")
     return 0
 
