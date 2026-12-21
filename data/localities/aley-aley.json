@@ -1,0 +1,14 @@
+{
+  "id": "aley-aley",
+  "name_en": "Aley",
+  "name_ar": "عاليه",
+  "name_fr": "Aley",
+  "governorate": "mount-lebanon",
+  "district": "aley",
+  "type": "city",
+  "lat": 33.805278,
+  "lon": 35.6,
+  "wikidata": "Q26338",
+  "source": "https://en.wikipedia.org/wiki/Aley",
+  "status": "needs-review"
+}

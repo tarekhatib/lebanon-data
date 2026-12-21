@@ -2,7 +2,7 @@
 
 Open data and small helpers for building software for Lebanon, in English and Arabic.
 
-- **Administrative data:** governorates, districts (qada) and, with your help, towns and villages.
+- **Administrative data:** governorates, districts (qada) and over 1,000 towns and villages, in English, Arabic and French.
 - **Search:** find places by English or Arabic name, ignoring accents and Arabic spelling variants (`زحلة` = `زحله`, `Saida` = `Sidon`).
 - **Phone numbers:** validate, classify (mobile or landline) and format `+961` numbers.
 - **LBP formatting:** format and parse Lebanese pound amounts, with Arabic-Indic digits if you want them.
@@ -10,7 +10,7 @@ Open data and small helpers for building software for Lebanon, in English and Ar
 
 ## Status
 
-This is **v0.1 and not yet published** to npm or PyPI. Use it from source for now.
+This is **v0.2 and not yet published** to npm or PyPI. Use it from source for now.
 
 The data is honest about how finished it is. Every record has a `status`:
 
@@ -19,7 +19,7 @@ The data is honest about how finished it is. Every record has a `status`:
 | `needs-review` | entered from a stated source, not yet independently checked |
 | `verified` | checked against a cited source by someone other than the author |
 
-Right now the 8 governorates and 26 districts are `needs-review`, and **localities (towns and villages) are empty**. That is the main job, and where help is most useful. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Right now the governorates and districts are `needs-review`. The 1,035 towns came from Wikidata (public domain) and are `needs-review` too: most still need their district filled in, and some need an Arabic name. That is the main job, and where help is most useful. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Use it
 
@@ -53,13 +53,13 @@ format_lbp(89500, symbol="LL", position="before")  # "LL 89,500"
 
 ```
 data/
-  governorates.json      8 records, with ISO 3166-2:LB codes
-  districts.json         26 records, each pointing to a governorate
-  localities/<district>.json   one file per district, a list of towns and villages
-  schema/                JSON Schemas describing each record
+  governorates.json          8 records, with ISO 3166-2:LB codes
+  districts.json             26 records, each pointing to a governorate
+  localities/<id>.json       one file per town or village
+  schema/                    JSON Schemas describing each record
 ```
 
-Each record has `name_en`, `name_ar`, optional `alt_names`, a required `source`, and a `status`.
+A locality has `name_en`, `name_ar`, optional `name_fr` and `alt_names`, its `governorate` and `district` (either can be `null` while unknown), `type`, optional `lat`/`lon`, its `wikidata` id when it has one, a required `source`, and a `status`.
 The packages are generated from `data/` by `node scripts/build.mjs`, so a fix to a data file reaches both languages.
 
 ## Develop
@@ -75,7 +75,7 @@ node scripts/build.mjs        # regenerate the bundled data for both packages (C
 
 ## Contributing
 
-First contribution? Pick a district from [`data/localities/`](data/localities/), add a few towns with a source, and open a pull request. The guide walks through a whole example: [CONTRIBUTING.md](CONTRIBUTING.md).
+First contribution? Pick an issue labeled `good first issue`: most are 15-minute fixes you can do in your browser, like looking up a few towns on Wikidata and filling in their district. The guide walks through a whole example: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

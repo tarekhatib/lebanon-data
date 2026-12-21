@@ -1,6 +1,6 @@
 ## What does this change?
 
-<!-- e.g. "Adds 12 localities to the Zahle district" -->
+<!-- e.g. "Adds the district for 8 towns in Beqaa (closes #12)" -->
 
 ## Source
 

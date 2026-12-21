@@ -34,3 +34,15 @@ test('search finds by English, Arabic and alternative names', () => {
   assert.equal(search('Beirut', { types: ['governorate'] }).length, 1);
   assert.ok(search('a', { limit: 3 }).length <= 3);
 });
+
+test('localities: one record per town, linked to known places', async () => {
+  const { localities, localitiesOf, getDistrict, getGovernorate } = await import('../index.js');
+  assert.ok(localities.length > 1000);
+  for (const l of localities) {
+    if (l.governorate !== null) assert.ok(getGovernorate(l.governorate), l.id);
+    if (l.district !== null) assert.equal(getDistrict(l.district).governorate, l.governorate, l.id);
+  }
+  assert.ok(localitiesOf('beirut').some((l) => l.wikidata === 'Q3820'));
+  assert.equal(search('Jounieh', { types: ['locality'] })[0].item.wikidata, 'Q26155');
+  assert.equal(search('Beyrouth', { types: ['locality'] })[0].item.wikidata, 'Q3820');
+});

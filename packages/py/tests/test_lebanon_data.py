@@ -111,5 +111,21 @@ class Lbp(unittest.TestCase):
         self.assertTrue(math.isnan(parse_lbp("")))
 
 
+
+
+
+class LocalityTests(unittest.TestCase):
+    def test_localities_link_to_known_places(self):
+        from lebanon_data import get_district, get_governorate, localities, localities_of
+        self.assertGreater(len(localities), 1000)
+        for loc in localities:
+            if loc["governorate"] is not None:
+                self.assertIsNotNone(get_governorate(loc["governorate"]), loc["id"])
+            if loc["district"] is not None:
+                self.assertEqual(get_district(loc["district"])["governorate"], loc["governorate"], loc["id"])
+        self.assertTrue(any(l.get("wikidata") == "Q3820" for l in localities_of("beirut")))
+        self.assertEqual(search("Jounieh", types=["locality"])[0]["item"]["wikidata"], "Q26155")
+        self.assertEqual(search("Beyrouth", types=["locality"])[0]["item"]["wikidata"], "Q3820")
+
 if __name__ == "__main__":
     unittest.main()

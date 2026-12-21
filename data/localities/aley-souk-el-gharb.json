@@ -1,0 +1,14 @@
+{
+  "id": "aley-souk-el-gharb",
+  "name_en": "Souk El Gharb",
+  "name_ar": "سوق الغرب",
+  "name_fr": "Souk El Gharb",
+  "governorate": "mount-lebanon",
+  "district": "aley",
+  "type": "town",
+  "lat": 33.7925,
+  "lon": 35.5625,
+  "wikidata": "Q3044272",
+  "source": "https://en.wikipedia.org/wiki/Souk_El_Gharb",
+  "status": "needs-review"
+}

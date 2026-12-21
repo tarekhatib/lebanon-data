@@ -1,20 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Lebanon locality",
-  "description": "A city, town, village or neighbourhood. One file per district in data/localities/<district-id>.json holds an array of these.",
+  "description": "A city, town, village or neighbourhood. One file per locality: data/localities/<id>.json. scripts/validate.mjs checks these rules.",
   "type": "object",
-  "required": ["id", "name_en", "name_ar", "district", "type", "source", "status"],
+  "required": ["id", "name_en", "name_ar", "governorate", "district", "type", "source", "status"],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Unique kebab-case id, prefixed with the district id, e.g. zahle-ksara" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Unique id, same as the file name. Towns imported from Wikidata use their lowercase Wikidata id, e.g. q3820" },
     "name_en": { "type": "string", "minLength": 1 },
-    "name_ar": { "type": "string", "pattern": "[\\u0600-\\u06FF]", "description": "Must contain Arabic script" },
+    "name_ar": { "type": ["string", "null"], "pattern": "^[\\u0600-\\u06FF\\s\\-()]+$", "description": "Arabic letters only. null while unknown" },
+    "name_fr": { "type": "string", "minLength": 1 },
     "alt_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-    "district": { "type": "string", "description": "Must match an id in data/districts.json" },
-    "type": { "enum": ["city", "town", "village", "neighbourhood"] },
+    "governorate": { "type": ["string", "null"], "description": "An id in data/governorates.json. null while unknown" },
+    "district": { "type": ["string", "null"], "description": "An id in data/districts.json, in the same governorate. null until someone checks it" },
+    "type": { "enum": ["city", "town", "village", "neighbourhood", null] },
     "lat": { "type": "number", "minimum": 33.0, "maximum": 34.8 },
     "lon": { "type": "number", "minimum": 35.0, "maximum": 36.7 },
-    "source": { "type": "string", "minLength": 3, "description": "Where the name and Arabic spelling come from (URL or document). Required." },
-    "status": { "enum": ["needs-review", "verified"] }
+    "wikidata": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+    "source": { "type": "string", "minLength": 3, "description": "Where the record comes from (URL or document). Required." },
+    "status": { "enum": ["needs-review", "verified"], "description": "verified needs a governorate, a district and an Arabic name" }
   }
 }

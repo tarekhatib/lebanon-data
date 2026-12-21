@@ -1,44 +1,66 @@
 # Contributing
 
-Thank you for helping. The most useful contribution right now is **adding and verifying towns and villages**. You do not need to know JavaScript or Python, only how to edit a JSON file and open a pull request.
+Thank you for helping. The most useful contribution right now is **giving towns their district and checking their names**. You don't need to install anything or know JavaScript or Python: you can do it all in your browser on GitHub.
 
-We aim to review pull requests within 2 days. First-time contributors get a friendly review.
+We review pull requests within 24 hours. First-time contributors get a friendly review.
 
-## Add localities to a district (about 20 minutes)
+## Give a town its district (about 15 minutes)
 
-1. **Pick a district** from [`data/localities/`](data/localities/). Each district has one file, for example `data/localities/zahle.json`. To avoid duplicate work, open an issue with the **Add localities** form first, or comment on the tracking issue, saying which district you are taking.
-2. **Find a trustworthy source** for the names and Arabic spellings. Official publications, UN OCHA data, municipality or central administration lists, or your own on-the-ground knowledge written up with a clear description. Do **not** copy from proprietary map or directory products.
-3. **Edit the district file.** Each entry looks like this (illustrative example, replace with real data and a real source):
+Every town has its own small file in [`data/localities/`](data/localities/), so many people can work at the same time without getting in each other's way. Over 1,000 towns came in from Wikidata, and most still have `"district": null`. Filling those in is the main job right now.
+
+Here is the whole fix for one town, Brummana.
+
+1. **Claim an issue.** Pick an issue labeled `good first issue` and comment "I'll take this". Hold one open issue at a time. Each issue lists about 8 towns with their file names.
+2. **Open the town's file.** Brummana is [`data/localities/q2424525.json`](data/localities/q2424525.json):
 
    ```json
    {
-     "id": "zahle-example-town",
-     "name_en": "Example Town",
-     "name_ar": "بلدة المثال",
-     "alt_names": ["Exampletown"],
-     "district": "zahle",
-     "type": "town",
-     "lat": 33.85,
-     "lon": 35.9,
-     "source": "https://example.org/the-list-you-used",
+     "id": "q2424525",
+     "name_en": "Brummana",
+     "name_ar": "برمانا",
+     "name_fr": "Broummana",
+     "governorate": "mount-lebanon",
+     "district": null,
+     "type": null,
+     "lat": 33.8825,
+     "lon": 35.628333,
+     "wikidata": "Q2424525",
+     "source": "https://www.wikidata.org/wiki/Q2424525",
      "status": "needs-review"
    }
    ```
 
-   Rules:
-   - `id` is lower-case kebab-case and **starts with the district id** (`zahle-...`). It must be unique.
-   - `name_ar` must contain Arabic script. `name_en` is the usual English spelling; put other spellings in `alt_names`.
-   - `type` is one of `city`, `town`, `village`, `neighbourhood`.
-   - `lat` and `lon` are optional, but give both or neither. Only add them if your source has them.
-   - `source` is **required**. New records start as `needs-review`.
-4. **Check your work (optional if you edit in the browser).** If you have Node installed, no other setup is needed:
+3. **Look it up.** Open the `source` link. On Wikidata, the statement **"located in the administrative territorial entity"** gives the district. For Brummana that is Matn District.
+4. **Find the district id** in [`data/districts.json`](data/districts.json). Matn is `"matn"`, in governorate `"mount-lebanon"`. It must be in the same governorate as the town; CI checks that.
+5. **Edit one line.** On GitHub, click the pencil icon on the file and change:
 
-   ```bash
-   node scripts/validate.mjs
+   ```diff
+   -  "district": null,
+   +  "district": "matn",
    ```
 
-   It tells you exactly what is wrong. If you edit the file on GitHub's website instead, skip this: CI runs the same check on your pull request and shows any problem. You never need to rebuild anything, a bot regenerates the packaged data after your PR is merged.
-5. **Open a pull request.** Fill in the checklist. One district per pull request keeps reviews quick.
+   Change nothing else. If the issue also asks for the `type` (city, town, village or neighbourhood), set that too.
+6. **Open the pull request.** Commit to a new branch and propose the change. Write `Closes #123` and paste the Wikidata links you used. Do all the towns of your issue in one pull request: after the first file, open the next one from your branch and commit to the same branch, or press `.` on the repo page to edit in github.dev.
+
+CI runs within a minute. A red cross names the exact problem, for example `"Brummana": district "zahle" is in beqaa, but governorate is mount-lebanon`.
+
+**If something doesn't fit** (Wikidata gives a district in another governorate, gives none, or the place isn't a town at all), leave it as `null` and say so in the pull request. Don't guess.
+
+## Add a town that's missing
+
+Search the repo first, in English and Arabic, in case it's there under another spelling. If it's missing, find its Wikidata item and add `data/localities/q<number>.json` (copy any town file as a template). Fill every field, use `null` for what you don't know, and set `source` to the Wikidata link or another open source. Do **not** copy from proprietary map or directory products.
+
+## Other data fixes
+
+- **Missing Arabic name:** set `name_ar` from the Arabic label on Wikidata, or another open source you link. Arabic letters only.
+- **Wrong value:** fix it, and cite the source in the pull request.
+
+## Rules for every data change
+
+- Every change names a source in the pull request. Every record keeps a `source` field.
+- New and edited records stay `needs-review`. Only someone other than the author marks a record `verified`.
+- One issue, one pull request, one real fix. Please don't open pull requests that only change spacing or wording.
+- Files keep the standard layout. If CI complains about formatting, run `node scripts/format.mjs`, or ask in the pull request and we'll fix it.
 
 ## Verify existing data
 
@@ -57,6 +79,6 @@ Phone rules, LBP formatting and search live in `packages/js/` and `packages/py/`
 (cd packages/py && PYTHONPATH=src python3 -m unittest discover -s tests)
 ```
 
-## For the maintainer: seeding issues
+## For the maintainer: issues
 
-`scripts/seed-issues.sh` creates one "Add localities" issue per district, plus a few general ones, using the GitHub CLI (`gh auth login` first).
+`python3 scripts/issues/make_backlog.py` writes the issue backlog to `scripts/issues/backlog.json` from the current data (one town is never in two issues). `python3 scripts/issues/open_issues.py --repo tarekhatib/lebanon-data --labels --wave 1` creates the labels and opens a wave. Both need only Python 3; opening issues needs the GitHub CLI (`gh auth login`).
