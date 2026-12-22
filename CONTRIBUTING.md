@@ -10,7 +10,7 @@ Every town has its own small file in [`data/localities/`](data/localities/), so 
 
 Here is the whole fix for one town, Brummana.
 
-1. **Claim an issue.** Pick an issue labeled `good first issue` and comment "I'll take this". Hold one open issue at a time. Each issue lists about 8 towns with their file names.
+1. **Claim an issue.** You need a free GitHub account. Pick an issue labeled [`good first issue`](https://github.com/tarekhatib/lebanon-data/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) that nobody has claimed, and comment "I'll take this". Hold one open issue at a time. Each issue lists about 8 towns with their file names.
 2. **Open the town's file.** Brummana is [`data/localities/q2424525.json`](data/localities/q2424525.json):
 
    ```json
@@ -39,12 +39,17 @@ Here is the whole fix for one town, Brummana.
    +  "district": "matn",
    ```
 
+   The first time, GitHub asks you to fork the repository. Click **Fork this repository**: it makes your own copy to edit.
+
    Change nothing else. If the issue also asks for the `type` (city, town, village or neighbourhood), set that too.
-6. **Open the pull request.** Commit to a new branch and propose the change. Write `Closes #123` and paste the Wikidata links you used. Do all the towns of your issue in one pull request: after the first file, open the next one from your branch and commit to the same branch, or press `.` on the repo page to edit in github.dev.
+6. **Open the pull request.** Click **Commit changes**, then **Propose changes**, then **Create pull request**. In the description, write `Closes #123` (your issue's number) and paste the Wikidata links you used.
+7. **Do the other towns in the same pull request.** Open your fork, switch from `main` to the branch GitHub made for you (usually `patch-1`), edit the next file and commit straight to that branch. The pull request updates by itself.
 
-CI runs within a minute. A red cross names the exact problem, for example `"Brummana": district "zahle" is in beqaa, but governorate is mount-lebanon`.
+On your first pull request, the checks wait until a maintainer approves them, so "awaiting approval" is normal. After that they take about a minute. A red cross names the exact problem, for example `"Brummana": district "zahle" is in beqaa, but governorate is mount-lebanon`.
 
-**If something doesn't fit** (Wikidata gives a district in another governorate, gives none, or the place isn't a town at all), leave it as `null` and say so in the pull request. Don't guess.
+**Watch out for Minieh-Danniyeh.** In English and Arabic, Wikidata currently labels [Q2621181](https://www.wikidata.org/wiki/Q2621181) "bsharre District", but that item is Minieh-Danniyeh. If a town links to Q2621181, use `"miniyeh-danniyeh"`, not `"bsharri"`. CI can't catch this one, because both districts are in North Lebanon.
+
+**If something doesn't fit** (Wikidata only names the governorate, gives a district in another governorate, gives none, or the place isn't a town at all), leave it as `null` and say so in the pull request. Don't guess.
 
 ## Add a town that's missing
 
@@ -52,7 +57,7 @@ Search the repo first, in English and Arabic, in case it's there under another s
 
 ## Other data fixes
 
-- **Missing Arabic name:** set `name_ar` from the Arabic label on Wikidata, or another open source you link. Arabic letters only.
+- **Missing Arabic name:** set `name_ar` from the Arabic label on Wikidata. Many of these towns have none there, so you may need another open source, such as the municipality's own site. Link it in the pull request. Arabic letters only.
 - **Wrong value:** fix it, and cite the source in the pull request.
 
 ## Rules for every data change

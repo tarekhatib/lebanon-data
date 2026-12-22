@@ -75,7 +75,7 @@ node scripts/build.mjs        # regenerate the bundled data for both packages (C
 
 ## Contributing
 
-First contribution? Pick an issue labeled `good first issue`: most are 15-minute fixes you can do in your browser, like looking up a few towns on Wikidata and filling in their district. The guide walks through a whole example: [CONTRIBUTING.md](CONTRIBUTING.md).
+First contribution? Pick an issue labeled [`good first issue`](https://github.com/tarekhatib/lebanon-data/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): most are 15-minute fixes you can do in your browser, like looking up a few towns on Wikidata and filling in their district. The guide walks through a whole example: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
