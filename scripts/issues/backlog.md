@@ -1,6 +1,6 @@
 # Issue backlog (preview)
 
-138 issues: 56 in wave 1, 82 held for wave 2.
+132 issues: 50 in wave 1, 82 held for wave 2.
 
 ## Wave 1
 
@@ -28,17 +28,17 @@
 - Add districts for 8 towns in Nabatieh (batch 4 of 15)  `good first issue, data, districts`
 - Add districts for 8 towns in North Lebanon (batch 4 of 19)  `good first issue, data, districts`
 - Add districts for 8 towns in South Lebanon (batch 4 of 22)  `good first issue, data, districts`
-- Add Arabic names for 6 towns (batch 1 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 6 towns (batch 2 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 6 towns (batch 3 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 6 towns (batch 4 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 6 towns (batch 5 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 6 towns (batch 6 of 7)  `good first issue, data, arabic`
-- Add Arabic names for 2 towns (batch 7 of 7)  `good first issue, data, arabic`
+- Add Arabic names for 6 towns (batch 1 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 6 towns (batch 2 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 6 towns (batch 3 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 6 towns (batch 4 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 6 towns (batch 5 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 6 towns (batch 6 of 7)  `help wanted, data, arabic`
+- Add Arabic names for 2 towns (batch 7 of 7)  `help wanted, data, arabic`
 - Find the governorate for 7 towns that have none (batch 1 of 2)  `data, help wanted`
 - Find the governorate for 7 towns that have none (batch 2 of 2)  `data, help wanted`
 - Check 2 towns that may be in the wrong governorate  `data, help wanted`
-- Add coordinates for 2 towns  `good first issue, data`
+- Add coordinates for 2 towns  `help wanted, data`
 - Tell apart towns that share a name (batch 1 of 2)  `data, help wanted`
 - Tell apart towns that share a name (batch 2 of 2)  `data, help wanted`
 - Set the district for 10 towns whose name includes a place (batch 1 of 3)  `good first issue, data, districts`
@@ -46,14 +46,8 @@
 - Set the district for 5 towns whose name includes a place (batch 3 of 3)  `good first issue, data, districts`
 - Add the missing town: Byblos (Jbeil)  `good first issue, data`
 - Add the missing town: Baalbek  `good first issue, data`
-- Add the missing town: Deir el Qamar  `good first issue, data`
-- Add the missing town: Marjeyoun  `good first issue, data`
 - Add the missing town: Arsal  `good first issue, data`
 - Add the missing town: Qaa  `good first issue, data`
-- Add the missing town: Machghara  `good first issue, data`
-- Add the missing town: Rmeish  `good first issue, data`
-- Add the missing town: Qoubaiyat  `good first issue, data`
-- Add the missing town: Jiyeh  `good first issue, data`
 - Baabda district lists "Baabdat" as another name  `good first issue, data`
 - Add the Keserwan-Jbeil governorate  `data, help wanted`
 - Add getLocality(id) and localityByWikidata(id) in both packages  `help wanted, enhancement`

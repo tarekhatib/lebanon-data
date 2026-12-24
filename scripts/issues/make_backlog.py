@@ -34,6 +34,12 @@ CLAIM = (
     "One open issue per person. Reviews happen within 24 hours."
 )
 
+# Wikidata's English and Arabic labels for this district are wrong, and CI can't
+# catch the mix-up because both districts are in North Lebanon.
+GOV_NOTES = {
+    "north-lebanon": "**Watch out:** Wikidata labels [Q2621181](https://www.wikidata.org/wiki/Q2621181) \"bsharre District\", but that item is Minieh-Danniyeh. If a town links to it, use `miniyeh-danniyeh`, not `bsharri`.\n\n",
+}
+
 issues = []
 
 
@@ -111,7 +117,7 @@ Fill in the `district` for these {len(chunk)} towns in **{gov_name(gid)}** gover
 
 **How:** follow the [15-minute guide]({GUIDE}). For each town, open its Wikidata page, read "located in the administrative territorial entity", and set `"district"` in the town's file. Do all {len(chunk)} towns in one pull request and paste the Wikidata links.
 
-**If something doesn't fit** (Wikidata gives a district outside {gov_name(gid)}, gives none, or the place isn't a town at all), leave that town as `null` and say so in the pull request. Don't guess.
+{GOV_NOTES.get(gid, '')}**If something doesn't fit** (Wikidata only names the governorate, gives a district outside {gov_name(gid)}, gives none, or the place isn't a town at all), leave that town as `null` and say so in the pull request. Don't guess.
 
 **CI checks:** the district exists and belongs to `{gid}`, and no two towns in one district share a name.
 
@@ -139,12 +145,12 @@ These towns have `"name_ar": null`.
 
 **How:** open each Wikidata page and find the Arabic label (switch the page language to العربية, or look under "In more languages"). Put it in `name_ar`. Arabic letters only.
 
-If Wikidata has no Arabic label, you may use the municipality's own site or another open source: link it in the pull request. If you know the name but can't find a source, say so in the issue instead of guessing.
+Most of these have no Arabic label on Wikidata. Then use the municipality's own site or another open source, and link it in the pull request. If you know the name but can't find a source, say so in the issue instead of guessing.
 
 **CI checks:** `name_ar` contains only Arabic letters.
 
 {CLAIM}
-""", ["good first issue", "data", "arabic"])
+""", ["help wanted", "data", "arabic"])
 
 # --- 3. No governorate. ---
 parts = chunks(NO_GOV, 7)
@@ -184,12 +190,12 @@ These towns have no `lat`/`lon`.
 |---|---|---|
 {rows}
 
-**How:** use "coordinate location" on the Wikidata page, rounded to 6 decimals, and add `lat` and `lon` after `type`. If Wikidata has none, say so in the issue rather than using a map app.
+**How:** Wikidata had no "coordinate location" for these when the issue was written, so find another open source and link it. Add `lat` and `lon` after `type`, rounded to 6 decimals. Don't copy from a proprietary map app.
 
 **CI checks:** the point is inside Lebanon.
 
 {CLAIM}
-""", ["good first issue", "data"])
+""", ["help wanted", "data"])
 
 # --- 6. Shared names. ---
 groups = defaultdict(list)
@@ -238,14 +244,8 @@ These English names carry a qualifier, like "Kharayeb (Sidon)", that hints at th
 MISSING = [
     ("Byblos (Jbeil)", "جبيل", "Mount Lebanon"),
     ("Baalbek", "بعلبك", "Baalbek-Hermel"),
-    ("Deir el Qamar", "دير القمر", "Mount Lebanon"),
-    ("Marjeyoun", "مرجعيون", "Nabatieh"),
     ("Arsal", "عرسال", "Baalbek-Hermel"),
     ("Qaa", "القاع", "Baalbek-Hermel"),
-    ("Machghara", "مشغرة", "Beqaa"),
-    ("Rmeish", "رميش", "Nabatieh"),
-    ("Qoubaiyat", "القبيات", "Akkar"),
-    ("Jiyeh", "الجية", "Mount Lebanon"),
 ]
 for en, ar, gov in MISSING:
     add(f"Add the missing town: {en}", f"""
