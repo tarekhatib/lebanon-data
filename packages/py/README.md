@@ -4,6 +4,10 @@ Lebanon administrative data (governorates, districts, localities in English and 
 
 See the [project README](https://github.com/tarekhatib/lebanon-data#readme) for the full API, data status and how to contribute.
 
+```bash
+pip install lebanon-data
+```
+
 ```python
 from lebanon_data import search, parse_phone, format_lbp
 

@@ -8,11 +8,12 @@
   "exports": {
     ".": { "types": "./index.d.ts", "default": "./index.js" }
   },
-  "files": ["index.js", "index.d.ts", "data.js", "normalize.js", "phone.js", "lbp.js", "README.md"],
+  "files": ["index.js", "index.d.ts", "data.js", "normalize.js", "phone.js", "lbp.js", "README.md", "LICENSE"],
   "sideEffects": false,
   "engines": { "node": ">=18" },
   "scripts": { "test": "node --test test/*.test.js" },
   "keywords": ["lebanon", "lebanese", "arabic", "governorates", "districts", "phone", "lbp", "geo", "data"],
+  "author": "Tarek Al Khatib and lebanon-data contributors",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/tarekhatib/lebanon-data.git", "directory": "packages/js" },
   "bugs": { "url": "https://github.com/tarekhatib/lebanon-data/issues" },
