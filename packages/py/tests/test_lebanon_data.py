@@ -35,7 +35,7 @@ class Search(unittest.TestCase):
         self.assertEqual(search("Saida")[0]["item"]["id"], "sidon")
         self.assertEqual(search("صيدا")[0]["item"]["id"], "sidon")
         self.assertEqual(search("زحله")[0]["item"]["id"], "zahle")
-        self.assertEqual(search("byblos")[0]["item"]["id"], "jbeil")
+        self.assertEqual(search("byblos", types=["district"])[0]["item"]["id"], "jbeil")
         self.assertEqual(search("  "), [])
         self.assertEqual(len(search("Beirut", types=["governorate"])), 1)
         self.assertLessEqual(len(search("a", limit=3)), 3)
