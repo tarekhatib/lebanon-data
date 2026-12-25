@@ -10,7 +10,7 @@ Open data and small helpers for building software for Lebanon, in English and Ar
 
 ## Status
 
-This is **v0.2 and not yet published** to npm or PyPI. Use it from source for now.
+This is **v0.2**. The Python package is on [PyPI](https://pypi.org/project/lebanon-data/). The JavaScript package is not on npm yet, so use it from source for now.
 
 The data is honest about how finished it is. Every record has a `status`:
 
@@ -41,8 +41,12 @@ formatLbp(1500000, { symbol: 'ل.ل.', digits: 'arab' }); // "١٬٥٠٠٬٠٠٠
 
 ### Python (3.9+)
 
+```bash
+pip install lebanon-data
+```
+
 ```python
-from lebanon_data import search, parse_phone, format_lbp   # PYTHONPATH=packages/py/src
+from lebanon_data import search, parse_phone, format_lbp
 
 search("صيدا")[0]["item"]["name_en"]   # "Sidon"
 parse_phone("70 123 456")["e164"]      # "+96170123456"
