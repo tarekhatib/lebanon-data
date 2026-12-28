@@ -10,7 +10,7 @@ Open data and small helpers for building software for Lebanon, in English and Ar
 
 ## Status
 
-This is **v0.2**. The Python package is on [PyPI](https://pypi.org/project/lebanon-data/). The JavaScript package is not on npm yet, so use it from source for now.
+This is **v0.2**. The JavaScript package is on [npm](https://www.npmjs.com/package/lebanon-data) and the Python package is on [PyPI](https://pypi.org/project/lebanon-data/).
 
 The data is honest about how finished it is. Every record has a `status`:
 
@@ -25,8 +25,12 @@ Right now the governorates and districts are `needs-review`. The 1,035 towns cam
 
 ### JavaScript (Node 18+, ESM)
 
+```bash
+npm install lebanon-data
+```
+
 ```js
-import { search, getDistrict, districtsOf, parsePhone, formatLbp } from './packages/js/index.js';
+import { search, getDistrict, districtsOf, parsePhone, formatLbp } from 'lebanon-data';
 
 search('صيدا')[0].item.name_en;      // "Sidon"
 search('Zahlé')[0].item.id;          // "zahle"
