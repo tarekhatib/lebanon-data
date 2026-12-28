@@ -66,6 +66,19 @@ data/
 A locality has `name_en`, `name_ar`, optional `name_fr` and `alt_names`, its `governorate` and `district` (either can be `null` while unknown), `type`, optional `lat`/`lon`, its `wikidata` id when it has one, a required `source`, and a `status`.
 The packages are generated from `data/` by `node scripts/build.mjs`, so a fix to a data file reaches both languages.
 
+## CSV and GeoJSON downloads from source
+
+Run `python3 scripts/export_localities.py` to generate `dist/localities.csv`
+and `dist/localities.geojson` without installing either package. Use
+`--output-dir PATH` to choose a different directory. Both files include every
+locality, including records still marked `needs-review`.
+
+The CSV uses UTF-8, the locality schema's columns, empty cells for absent or null
+fields, and JSON arrays in the `alt_names` column. The GeoJSON uses
+longitude/latitude points and retains every original field in feature
+properties; localities without coordinates have null geometry. See
+[NOTICE.md](NOTICE.md) for data sources and attribution.
+
 ## Develop
 
 No install step is needed.
@@ -75,6 +88,7 @@ node scripts/validate.mjs     # check all data files
 node scripts/build.mjs        # regenerate the bundled data for both packages (CI does this for you on main)
 (cd packages/js && npm test)
 (cd packages/py && PYTHONPATH=src python3 -m unittest discover -s tests)
+python3 -m unittest discover -s scripts/tests  # test locality exports
 ```
 
 ## Contributing

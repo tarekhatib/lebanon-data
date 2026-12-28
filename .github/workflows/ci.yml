@@ -15,6 +15,7 @@ jobs:
           node-version: 22
       - run: node scripts/validate.mjs
       - run: node scripts/build.mjs
+      - run: python3 -m unittest discover -s scripts/tests
 
   js:
     name: JavaScript (Node ${{ matrix.node }})
