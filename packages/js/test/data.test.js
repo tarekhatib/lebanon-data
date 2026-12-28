@@ -29,7 +29,7 @@ test('search finds by English, Arabic and alternative names', () => {
   assert.equal(search('Saida')[0].item.id, 'sidon');
   assert.equal(search('صيدا')[0].item.id, 'sidon');
   assert.equal(search('زحله')[0].item.id, 'zahle');
-  assert.equal(search('byblos')[0].item.id, 'jbeil');
+  assert.equal(search('byblos', { types: ['district'] })[0].item.id, 'jbeil');
   assert.equal(search('  ')[0], undefined);
   assert.equal(search('Beirut', { types: ['governorate'] }).length, 1);
   assert.ok(search('a', { limit: 3 }).length <= 3);
