@@ -3,7 +3,7 @@
   "name_en": "Sarba (Nabatiyeh)",
   "name_ar": "صربا",
   "governorate": "nabatieh",
-  "district": null,
+  "district": "nabatieh",
   "type": null,
   "lat": 33.466667,
   "lon": 35.474444,
