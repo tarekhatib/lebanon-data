@@ -3,7 +3,7 @@
   "name_en": "Zibdine (Nabatiyeh)",
   "name_ar": "زبدين",
   "governorate": "nabatieh",
-  "district": null,
+  "district": "nabatieh",
   "type": null,
   "lat": 33.374167,
   "lon": 35.461111,
