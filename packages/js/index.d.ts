@@ -30,6 +30,8 @@ export interface Locality {
   type: 'city' | 'town' | 'village' | 'neighbourhood';
   lat?: number;
   lon?: number;
+  /** Wikidata item id, e.g. "Q3820" */
+  wikidata?: string;
   source: string;
   status: Status;
 }
@@ -40,6 +42,8 @@ export const localities: Locality[];
 
 export function getGovernorate(idOrIso: string): Governorate | null;
 export function getDistrict(id: string): District | null;
+export function getLocality(id: string): Locality | null;
+export function localityByWikidata(wikidata: string): Locality | null;
 export function districtsOf(governorate: string): District[];
 export function localitiesOf(districtId: string): Locality[];
 
