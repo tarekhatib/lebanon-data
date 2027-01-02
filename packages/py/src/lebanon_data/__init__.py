@@ -12,8 +12,8 @@ from .phone import is_valid_phone, parse_phone
 __version__ = "0.2.0"
 __all__ = [
     "governorates", "districts", "localities", "get_governorate", "get_district",
-    "districts_of", "localities_of", "search", "normalize",
-    "parse_phone", "is_valid_phone", "format_lbp", "parse_lbp",
+    "get_locality", "locality_by_wikidata", "districts_of", "localities_of",
+    "search", "normalize", "parse_phone", "is_valid_phone", "format_lbp", "parse_lbp",
 ]
 
 _DATA: Dict[str, List[Dict[str, Any]]] = json.loads(
@@ -27,6 +27,8 @@ localities: List[Dict[str, Any]] = _DATA["localities"]
 _GOV_BY_ID = {g["id"]: g for g in governorates}
 _GOV_BY_ISO = {g["iso"]: g for g in governorates}
 _DIST_BY_ID = {d["id"]: d for d in districts}
+_LOC_BY_ID = {x["id"]: x for x in localities}
+_LOC_BY_WIKIDATA = {x["wikidata"]: x for x in localities if x.get("wikidata")}
 _TYPE_LISTS = {"governorate": governorates, "district": districts, "locality": localities}
 
 
@@ -37,6 +39,22 @@ def get_governorate(id_or_iso: str) -> Optional[Dict[str, Any]]:
 
 def get_district(id: str) -> Optional[Dict[str, Any]]:
     return _DIST_BY_ID.get(id)
+
+
+def get_locality(id: str) -> Optional[Dict[str, Any]]:
+    """Find a locality by its id (e.g. "q3820"). Returns None when not found."""
+    if not isinstance(id, str):
+        return None
+    return _LOC_BY_ID.get(id)
+
+
+def locality_by_wikidata(wikidata: str) -> Optional[Dict[str, Any]]:
+    """Find a locality by Wikidata item id (e.g. "Q3820", lowercase "q" accepted). Returns None when not found."""
+    if not isinstance(wikidata, str):
+        return None
+    qid = wikidata.strip(" \t\n\r")
+    key = "Q" + qid[1:] if qid.startswith("q") else qid
+    return _LOC_BY_WIKIDATA.get(key)
 
 
 def districts_of(governorate: str) -> List[Dict[str, Any]]:

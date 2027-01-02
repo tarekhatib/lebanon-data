@@ -1,6 +1,8 @@
 import math
 import unittest
 
+import lebanon_data
+
 from lebanon_data import (
     districts, districts_of, format_lbp, get_district, get_governorate, governorates,
     is_valid_phone, normalize, parse_lbp, parse_phone, search,
@@ -126,6 +128,47 @@ class LocalityTests(unittest.TestCase):
         self.assertTrue(any(l.get("wikidata") == "Q3820" for l in localities_of("beirut")))
         self.assertEqual(search("Jounieh", types=["locality"])[0]["item"]["wikidata"], "Q26155")
         self.assertEqual(search("Beyrouth", types=["locality"])[0]["item"]["wikidata"], "Q3820")
+
+
+class LocalityLookup(unittest.TestCase):
+    def test_get_locality_by_id(self):
+        self.assertEqual(lebanon_data.get_locality("q3820")["name_en"], "Beirut")
+        self.assertEqual(lebanon_data.get_locality("aley-aley")["id"], "aley-aley")
+        self.assertIsNone(lebanon_data.get_locality("Q3820"))
+        self.assertIsNone(lebanon_data.get_locality("nope"))
+        self.assertIsNone(lebanon_data.get_locality(""))
+        self.assertIsNone(lebanon_data.get_locality(None))
+        self.assertIsNone(lebanon_data.get_locality(3820))
+        self.assertIsNone(lebanon_data.get_locality([]))
+
+    def test_locality_by_wikidata(self):
+        self.assertIs(lebanon_data.locality_by_wikidata("Q3820"), lebanon_data.get_locality("q3820"))
+        self.assertIs(lebanon_data.locality_by_wikidata("q3820"), lebanon_data.get_locality("q3820"))
+        self.assertIs(lebanon_data.locality_by_wikidata(" Q3820 \r\n"), lebanon_data.get_locality("q3820"))
+        self.assertIs(lebanon_data.locality_by_wikidata("\tQ26338\n"), lebanon_data.get_locality("aley-aley"))
+
+        self.assertEqual(lebanon_data.locality_by_wikidata("Q26338")["id"], "aley-aley")
+        self.assertIsNone(lebanon_data.get_locality("q26338"))
+        self.assertIs(lebanon_data.get_locality("aley-aley"), lebanon_data.locality_by_wikidata("Q26338"))
+
+        self.assertIsNone(lebanon_data.locality_by_wikidata("\u00a0Q3820"))
+        self.assertIsNone(lebanon_data.locality_by_wikidata("\ufeffQ3820"))
+
+        self.assertIsNone(lebanon_data.locality_by_wikidata(""))
+        self.assertIsNone(lebanon_data.locality_by_wikidata("   "))
+        self.assertIsNone(lebanon_data.locality_by_wikidata("Q0"))
+        self.assertIsNone(lebanon_data.locality_by_wikidata("Q99999999999"))
+        self.assertIsNone(lebanon_data.locality_by_wikidata(None))
+        self.assertIsNone(lebanon_data.locality_by_wikidata(3820))
+        self.assertIsNone(lebanon_data.locality_by_wikidata([]))
+
+    def test_round_trips_all_localities_and_exports(self):
+        self.assertIn("get_locality", lebanon_data.__all__)
+        self.assertIn("locality_by_wikidata", lebanon_data.__all__)
+        for loc in lebanon_data.localities:
+            self.assertIs(lebanon_data.get_locality(loc["id"]), loc)
+            self.assertIs(lebanon_data.locality_by_wikidata(loc.get("wikidata")), loc)
+
 
 if __name__ == "__main__":
     unittest.main()

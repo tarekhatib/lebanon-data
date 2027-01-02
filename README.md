@@ -30,11 +30,15 @@ npm install lebanon-data
 ```
 
 ```js
-import { search, getDistrict, districtsOf, parsePhone, formatLbp } from 'lebanon-data';
+import {
+  search, getDistrict, getLocality, localityByWikidata, districtsOf, parsePhone, formatLbp,
+} from 'lebanon-data';
 
 search('صيدا')[0].item.name_en;      // "Sidon"
 search('Zahlé')[0].item.id;          // "zahle"
 districtsOf('LB-NA').map((d) => d.name_en); // Nabatieh governorate districts
+getLocality('q3820').name_en;          // "Beirut"
+localityByWikidata('Q26338').name_en;  // "Aley" (Wikidata id differs from the record id)
 
 parsePhone('03 123 456');
 // { valid: true, type: 'mobile', e164: '+9613123456', international: '+961 3 123 456', national: '03 123 456' }
@@ -50,9 +54,11 @@ pip install lebanon-data
 ```
 
 ```python
-from lebanon_data import search, parse_phone, format_lbp
+from lebanon_data import search, get_locality, locality_by_wikidata, parse_phone, format_lbp
 
 search("صيدا")[0]["item"]["name_en"]   # "Sidon"
+get_locality("q3820")["name_en"]          # "Beirut"
+locality_by_wikidata("Q26338")["name_en"] # "Aley"
 parse_phone("70 123 456")["e164"]      # "+96170123456"
 format_lbp(89500, symbol="LL", position="before")  # "LL 89,500"
 ```

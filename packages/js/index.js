@@ -13,6 +13,8 @@ const byId = (list) => new Map(list.map((x) => [x.id, x]));
 const govById = byId(governorates);
 const govByIso = new Map(governorates.map((g) => [g.iso, g]));
 const distById = byId(districts);
+const locById = byId(localities);
+const locByWikidata = new Map(localities.filter((l) => l.wikidata).map((l) => [l.wikidata, l]));
 
 /** Find a governorate by id ("beqaa") or ISO 3166-2 code ("LB-BI"). */
 export function getGovernorate(idOrIso) {
@@ -21,6 +23,20 @@ export function getGovernorate(idOrIso) {
 
 export function getDistrict(id) {
   return distById.get(id) ?? null;
+}
+
+/** Find a locality by its id (e.g. "q3820"). Returns null when not found. */
+export function getLocality(id) {
+  if (typeof id !== 'string') return null;
+  return locById.get(id) ?? null;
+}
+
+/** Find a locality by Wikidata item id (e.g. "Q3820", lowercase "q" accepted). Returns null when not found. */
+export function localityByWikidata(wikidata) {
+  if (typeof wikidata !== 'string') return null;
+  const qid = wikidata.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, '');
+  const key = qid.startsWith('q') ? `Q${qid.slice(1)}` : qid;
+  return locByWikidata.get(key) ?? null;
 }
 
 /** Districts of a governorate (id or ISO code). */
